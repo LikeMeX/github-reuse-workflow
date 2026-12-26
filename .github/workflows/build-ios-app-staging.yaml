@@ -54,11 +54,11 @@ jobs:
     runs-on: macos-15
     steps:
       - name: Set up git and fetch all history for all branches and tags
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Download a required file artifact
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: key-dist
           path: ./key-dist
@@ -66,7 +66,7 @@ jobs:
       # (storage_mode google_cloud, no keys file) both pick it up as application default credentials.
       - name: Authenticate to Google Cloud (keyless, Firebase App Distribution + match)
         if: inputs.gcp_workload_identity_provider != ''
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
         with:
           workload_identity_provider: ${{ inputs.gcp_workload_identity_provider }}
           service_account: ${{ inputs.gcp_service_account }}
@@ -77,7 +77,7 @@ jobs:
           || sudo xcode-select -s /Applications/Xcode.app
           xcodebuild -version
       - name: Set up Ruby
-        uses: ruby/setup-ruby@7f797815d8adceb1c412e7abefdd1ab4abc47a5f # v1
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         with:
           ruby-version: "3.3"
       - name: move google services file
@@ -92,7 +92,7 @@ jobs:
           cd ./ios && bundle install
           gem update --system
       - name: Set up Flutter SDK
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
         with:
           flutter-version: "3.41.6"
           architecture: x64
