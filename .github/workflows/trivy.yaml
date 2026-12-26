@@ -1,0 +1,58 @@
+name: Trivy
+
+# Scans the caller's repository for vulnerable dependencies, committed secrets and
+# misconfigurations (Dockerfile, Kubernetes, Helm, Terraform). The report is written
+# to the job summary.
+#
+# Report-only by default: exit-code '0' never fails the run. To use it as a gate,
+# the caller passes exit-code '1' and makes the job a required status check.
+
+on:
+  workflow_call:
+    inputs:
+      exit-code:
+        description: "'0' reports only. '1' fails the job when a finding matches the severity filter."
+        type: string
+        default: '0'
+      severity:
+        description: Comma-separated severities to report.
+        type: string
+        default: HIGH,CRITICAL
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Trivy scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          severity: ${{ inputs.severity }}
+          ignore-unfixed: true
+          format: table
+          output: trivy.txt
+          exit-code: ${{ inputs.exit-code }}
+
+      - name: Publish report
+        if: always()
+        env:
+          SEVERITY: ${{ inputs.severity }}
+        run: |
+          {
+            echo "## Trivy ($SEVERITY)"
+            echo '```'
+            # The job summary is capped at 1 MiB.
+            head -c 900000 trivy.txt 2>/dev/null || echo 'no report produced'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -31,6 +31,7 @@ Central repository of reusable GitHub Actions workflows (`workflow_call`) for al
 | `backup-to-gcp.yaml` | Reusable - Backup to GCS | Database / file backup to Google Cloud Storage |
 | `npm-publish.yaml` | Publish | Publish npm package via OIDC Trusted Publisher |
 | `code-scanning.yaml` | Code Scanning | Bearer SAST security scan |
+| `trivy.yaml` | Trivy | Vulnerability, secret and misconfiguration scan; report-only unless the caller passes `exit-code: '1'` |
 | `discord-notification.yaml` | Webhook on Event | Discord webhook notification on release events |
 | `get-ci-environment.yaml` | Get ci environment | Resolves target environment name from branch/tag |
 | `get-tag.yaml` | Get tag | Reads the latest git tag |

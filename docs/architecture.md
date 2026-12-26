@@ -51,6 +51,7 @@ All files live under `.github/workflows/` and are triggered exclusively via `wor
 | `get-ci-environment.yaml` | Resolves CI environment name from branch or tag |
 | `backup-to-gcp.yaml` | Backs up files/databases to a GCS bucket |
 | `code-scanning.yaml` | Bearer SAST scan (`bearer/bearer-action@v2`) |
+| `trivy.yaml` | Trivy vulnerability, secret and misconfiguration scan (`aquasecurity/trivy-action`) |
 | `discord-notification.yaml` | Posts a Discord webhook on release events |
 | `test.yaml` | Generic test runner |
 
