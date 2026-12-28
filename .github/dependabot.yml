@@ -7,3 +7,6 @@ updates:
     groups:
       github-actions:
         patterns: ['*']
+    ignore:
+      # Newer builds reject the semantic_version 19 that our release workflows use
+      - dependency-name: cycjimmy/semantic-release-action
